@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mo2Production — Photo & Print E-Commerce
 
-## Getting Started
+A modern UK photo & print e-commerce MVP — photo prints, canvas, business printing, document printing and **AI-checked passport photos** — with live pricing, Stripe checkout and an admin back office.
 
-First, run the development server:
+🔗 **Live demo:** https://printshop-lime.vercel.app
+
+![Mo2Production homepage](docs/screenshot-home.png)
+
+## Features
+
+- **Five product configurators** — photo editor (upload → crop), size matrix (mixed sizes, bulk pricing), configurable attributes, AI passport check, and document quote with instant auto-pricing
+- **AI passport compliance** — verifies head size, background & biometrics before you pay
+- **Cart & Stripe checkout** (test mode) with working discount codes
+- **Accounts** — sign in / register, magic link, order history, wishlist
+- **Admin dashboard** (auth-gated) — orders, status flips, document quote queue, print-file downloads
+- **Search, store finder, product reviews, newsletter**
+- **UK-ready** — GDPR cookie consent, VAT/legal pages, Klarna/Clearpay messaging
+- Full-bleed hero carousel, scroll-reveal animations, mobile-first
+
+![Product configurator with live pricing](docs/screenshot-product.png)
+![AI passport compliance tool](docs/screenshot-passport.png)
+
+## Tech stack
+
+- **Next.js** (App Router) + **TypeScript** (strict)
+- **Tailwind CSS** + custom design system (Max Spielmann–style navy & coral)
+- **Supabase** — Postgres, Auth, Storage, RLS
+- **Stripe** — Checkout + webhooks
+- **sharp** — server-side print-file pipeline
+- **Anthropic Claude** — order-helper chat
+- Hosted on **Vercel**
+
+## Getting started
 
 ```bash
+npm install
+# create .env.local with your Supabase + Stripe keys (see table below)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply `schema.sql` then `seed.sql` to your Supabase project, and create the
+`uploads` (private) and `thumbs` (public) storage buckets.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` / `SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side DB access |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` / `STRIPE_SECRET_KEY` | Stripe |
+| `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhooks (required in production) |
+| `ANTHROPIC_API_KEY` | Order-helper chat (optional) |
+| `NEXT_PUBLIC_APP_URL` | Public site URL |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+_Demo MVP. Test card: `4242 4242 4242 4242`, any future expiry & CVC._
